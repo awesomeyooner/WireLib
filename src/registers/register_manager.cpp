@@ -1,6 +1,5 @@
 #include "WireLib/registers/register_manager.hpp"
 #include "WireLib/communication/protocols/serial_interface.hpp"
-#include "ActionLib/ActionManager.hpp"
 
 // Initialize the static members
 std::vector<uint8_t> RegisterManager::m_read_buffer;

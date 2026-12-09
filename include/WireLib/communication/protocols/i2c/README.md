@@ -17,8 +17,6 @@ This is a simple example that prints the data you send to it
 #include "WireLib/communication/protocols/serial_interface.hpp"
 #include "WireLib/communication/protocols/i2c/i2c_interface.hpp"
 
-#include "ActionLib/ActionManager.hpp"
-
 #include <vector>
 
 

@@ -80,7 +80,6 @@ target_include_directories(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME}
     PUBLIC 
         EmbeddedLib
-        ActionLib
 )
 
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
