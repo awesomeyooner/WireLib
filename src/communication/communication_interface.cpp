@@ -201,10 +201,9 @@ StatusCode CommunicationInterface::on_receive(uint8_t* buffer, int length)
 
 void CommunicationInterface::copy_to_write_buffer(const std::vector<uint8_t>& bytes)
 {
-    std::copy(
-        bytes.begin(),
-        bytes.begin() + std::min(m_write_buffer.size(), bytes.size()),
-        m_write_buffer.begin()
-    );
+    // The minimum number of bytes to write to m_write buffer
+    size_t min_bytes = std::min(m_write_buffer.capacity(), bytes.size());
+
+    m_write_buffer.assign(bytes.begin(), bytes.begin() + min_bytes);
 
 } // end of "copy_to_write_buffer(const std::vector<uint8_t>&)"
