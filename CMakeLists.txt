@@ -14,9 +14,6 @@ set(SRC_FILES
 
     # Register Stuff
     src/registers/register_manager.cpp
-
-    # Utils
-    src/util/byte_converter.cpp
 )
 
 # Serial
