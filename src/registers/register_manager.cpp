@@ -82,9 +82,9 @@ status_utils::StatusCode RegisterManager::update()
     // 1 - Length
     // 2... - Data
 
-    // Data starts at the 3rd element
-    // So if the read buffer doesn't have any data, then return an error 
-    if(m_read_buffer.size() <= 2)
+    // If the read buffer doesn't have at least register and size bytes
+    // Then it is malformed 
+    if(m_read_buffer.size() < 2)
         return status_utils::StatusCode::FAILED;
 
     // Get the register the packet is writing to and populate the data buffer

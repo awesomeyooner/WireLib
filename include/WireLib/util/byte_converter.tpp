@@ -7,6 +7,11 @@ using namespace std;
 template <typename T>
 T ByteConverter::from_bytes(const vector<uint8_t>& v_bytes)
 {
+    // If already bytes
+    // Then just return a copy
+    if constexpr (std::is_same_v<T, vector<uint8_t>>)
+        return std::vector(v_bytes.begin(), v_bytes.end());
+
     // Check if v_bytes has the same bytes needed to convert T
     if(v_bytes.size() != sizeof(T))
         return T();
@@ -23,6 +28,11 @@ T ByteConverter::from_bytes(const vector<uint8_t>& v_bytes)
 template <typename T>
 vector<uint8_t> ByteConverter::to_bytes(T value)
 {
+    // If already bytes
+    // Then just return the vector again since it's already bytes
+    if constexpr (std::is_same_v<T, vector<uint8_t>>)
+        return value;
+
     vector<uint8_t> bytes(sizeof(T));
 
     memcpy(bytes.data(), &value, sizeof(T));
