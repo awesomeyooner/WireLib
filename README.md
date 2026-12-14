@@ -44,6 +44,7 @@ By default, including `WireLib` will compile all `.cpp` files, but some of them 
 | Dependent(s) | Description | Required Line |
 | --- | --- | --- |
 | `can.h` | CAN Bus | `set(WIRELIB_BUILD_CAN OFF CACHE BOOL "Disable CAN compiling" FORCE)`
+| `i2c.h` | I2C Bus | `set(WIRELIB_BUILD_I2C OFF CACHE BOOL "Disable I2C compiling" FORCE)`
 | USB CDC | USB CDC | `set(WIRELIB_BUILD_SERIAL OFF CACHE BOOL "Disable USB CDC compiling" FORCE)`
 
 ### Registers
