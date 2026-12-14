@@ -204,6 +204,7 @@ void CommunicationInterface::copy_to_write_buffer(const std::vector<uint8_t>& by
     // The minimum number of bytes to write to m_write buffer
     size_t min_bytes = std::min(m_write_buffer.capacity(), bytes.size());
 
+    // Copy at most the write buffer's capacity
     m_write_buffer.assign(bytes.begin(), bytes.begin() + min_bytes);
 
 } // end of "copy_to_write_buffer(const std::vector<uint8_t>&)"

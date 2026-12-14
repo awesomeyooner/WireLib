@@ -4,6 +4,7 @@
 // Initialize the static members
 std::vector<uint8_t> RegisterManager::m_read_buffer;
 std::vector<uint8_t> RegisterManager::m_write_buffer;
+std::vector<uint8_t> RegisterManager::m_data_buffer;
 
 std::unordered_map<uint8_t, RequestVariant> RegisterManager::m_request_map;
 std::unordered_map<uint8_t, CommandVariant> RegisterManager::m_command_map;
@@ -127,13 +128,17 @@ status_utils::StatusCode RegisterManager::update()
     // 0 - Register
     // 1 - Length
     // 2... - Data
-    if(m_read_buffer.size() < 2)
+
+    // Data starts at the 3rd element
+    // So if the read buffer doesn't have any data, then return an error 
+    if(m_read_buffer.size() <= 2)
         return status_utils::StatusCode::FAILED;
 
-    uint8_t reg = extract_register();
-    std::vector<uint8_t> data = extract_data();
+    // Get the register the packet is writing to and populate the data buffer
+    uint8_t reg = extract_packet();
 
-    return update(reg, data);
+    // Call the corresponding callback to that register with the data payload
+    return update(reg, m_data_buffer);
 
 } // end of "update"
 
@@ -180,21 +185,12 @@ void RegisterManager::clear_write_buffer()
 } // end of "clear_write_buffer()"
 
 
-uint8_t RegisterManager::extract_register()
-{
-    return m_read_buffer.at(0);
-
-} // end of "extract_register"
-
-
-std::vector<uint8_t> RegisterManager::extract_data()
+uint8_t RegisterManager::extract_packet()
 {
     // Copy the read data to another buffer but skip the first two bytes 
     // since it's the register and length of packet
-    std::vector<uint8_t> data(m_read_buffer.begin() + 2, m_read_buffer.end());
+    m_data_buffer.assign(m_read_buffer.begin() + 2, m_read_buffer.end());
 
-    // Return the buffer. It is the read buffer but without the first two bytes
-    // which is / should be the register byte and length byte
-    return data;
+    return m_read_buffer.at(0);
 
-} // end of "extract_data"
+} // end of "extract_packet()"

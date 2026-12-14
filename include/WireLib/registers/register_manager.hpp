@@ -28,6 +28,9 @@ class RegisterManager
         // Buffer that contains all the bytes to write to the host
         static std::vector<uint8_t> m_write_buffer;
 
+        // Buffer that contains the actual data payload in a packet from the host
+        static std::vector<uint8_t> m_data_buffer;
+
         /**
          * @brief Runs the register associated with `reg` if it exists. Returns FAILED if it doesn't.
          * 
@@ -105,24 +108,18 @@ class RegisterManager
         static void add_command(Command<T> command);
 
         /**
-         * @brief Extracts only the register byte of the read buffer (the first element)
+         * @brief Extracts only the register byte of the read buffer (the first element) and populates the data in the packet into `m_data_buffer`
          * 
          * @return `uint8_t` The register 
          */
-        static uint8_t extract_register();
-
-        /**
-         * @brief Extracts only the data part of the read buffer (removes the first element)
-         * 
-         * @return `std::vector<uint8_t>` The data buffer 
-         */
-        static std::vector<uint8_t> extract_data();
+        static uint8_t extract_packet();
 
     private:
 
         // Maps to get the request / command associated with a register (uint8_t)
         static std::unordered_map<uint8_t, RequestVariant> m_request_map;
         static std::unordered_map<uint8_t, CommandVariant> m_command_map;
+
         
 }; // class RegisterManager
 

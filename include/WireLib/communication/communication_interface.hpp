@@ -46,7 +46,7 @@ class CommunicationInterface
         const int g_LENGTH_BYTE = 1;
 
         // The default max packet size in bytes
-        const int g_DEFAULT_MAX_PACKET_SIZE = 256; // bytes
+        const int g_DEFAULT_MAX_PACKET_SIZE = 255; // bytes
 
         // The default size of the write buffer
         const int g_DEFAULT_WRITE_BUFFER_SIZE = 32; // bytes;
