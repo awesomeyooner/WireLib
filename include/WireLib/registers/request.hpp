@@ -9,21 +9,6 @@
 #include "WireLib/util/byte_converter.hpp"
 
 
-// /**
-//  * @brief Base abstraction for Requests, to be used for
-//  * std::unordered_map
-//  * 
-//  */
-// class RequestBase
-// {
-//     RequestBase() = default;
-//     virtual ~RequestBase() = default;
-
-//     virtual std::vector<uint8_t> get_bytes();
-
-// }; // class RequestBase
-
-
 /**
  * @brief An initial Request byte is sent to the microcontroller to let it know what
  * exactly to send, then the microcontroller (what you're writing the firmware for) sends the data back
@@ -35,6 +20,9 @@ class Request
 {
 
     public:
+
+        // Type Alias so we can get the type after creation
+        using DataType = T;
 
         // The register byte
         uint8_t m_reg;
