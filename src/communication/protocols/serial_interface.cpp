@@ -16,7 +16,7 @@ StatusCode SerialInterface::transmit_bytes(const std::vector<uint8_t>& bytes)
 
     // Transmit via USB FS
     uint8_t transmit_status = CDC_Transmit_FS(
-        const_cast<uint8_t*>(m_write_buffer.data()), bytes.size()
+        const_cast<uint8_t*>(m_write_buffer.data()), std::min(bytes.size(), m_write_buffer.capacity())
     );
     // USBD_OK
     // USBD_FAIL
