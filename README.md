@@ -1,5 +1,7 @@
 # WireLib
-A PlatformIO based library that handles different types of wire communication, like I2C or CAN, and allows for creating registers.
+A CMake C++ library that handles different types of wire communication, like I2C or CAN, and allows for creating registers.
+
+This allows you to easily send a byte to your MCU and have it perform an action based on the byte (register) given, along with sending data packets.
 
 ## Adding to Project
 
@@ -44,6 +46,7 @@ By default, including `WireLib` will compile all `.cpp` files, but some of them 
 | Dependent(s) | Description | Required Line |
 | --- | --- | --- |
 | `can.h` | CAN Bus | `set(WIRELIB_BUILD_CAN OFF CACHE BOOL "Disable CAN compiling" FORCE)`
+| `i2c.h` | I2C Bus | `set(WIRELIB_BUILD_I2C OFF CACHE BOOL "Disable I2C compiling" FORCE)`
 | USB CDC | USB CDC | `set(WIRELIB_BUILD_SERIAL OFF CACHE BOOL "Disable USB CDC compiling" FORCE)`
 
 ### Registers

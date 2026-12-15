@@ -20,6 +20,9 @@ class Command
 
     public:
 
+        // Type Alias so we can get the type after creation
+        using DataType = T;
+
         /**
          * @brief Create a new command at the given register and runnable action
          * 
