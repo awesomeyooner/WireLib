@@ -1,5 +1,7 @@
 # WireLib
-A PlatformIO based library that handles different types of wire communication, like I2C or CAN, and allows for creating registers.
+A CMake C++ library that handles different types of wire communication, like I2C or CAN, and allows for creating registers.
+
+This allows you to easily send a byte to your MCU and have it perform an action based on the byte (register) given, along with sending data packets.
 
 ## Adding to Project
 
